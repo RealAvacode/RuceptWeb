@@ -187,6 +187,7 @@
   .plate dl{margin:0;display:grid;grid-template-columns:110px 1fr;row-gap:13px;column-gap:16px;}
   .plate dt{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);padding-top:3px;font-weight:400;}
   .plate dd{margin:0;font-size:15.5px;color:var(--text);line-height:1.5;}
+  .plate .p-house{margin:22px 0 0;padding-top:18px;border-top:1px solid rgba(176,141,76,.18);font-size:15.5px;color:var(--text);line-height:1.65;}
   .plate .p-foot{margin:22px 0 0;padding-top:16px;border-top:1px solid rgba(176,141,76,.18);font-size:13px;color:var(--muted);}
 
   /* ---------- Register ---------- */
@@ -375,6 +376,7 @@
           <dt>Setting</dt><dd id="plate-setting">Pavé setting by Indian craftsmanship, Swiss engineering partnership</dd>
           <dt>System</dt><dd>Ratnā OS, proprietary — same core data, expressed in grid order</dd>
         </dl>
+        <p class="p-house">Its forms descend from three icons: Cartier's Santos Pavé, Cartier's Crash Squelette and the Royal Oak Offshore Squelette, carried as three forms of its own: Suma the square, Drava the melt redrawn soft, and Ashta the octagon. Pieces from $15,000 to $345,000. Its wider company is Panerai and Patek Philippe, Bulgari's Octo and Louis Vuitton's Tambour, and by commission the house keeps the option of pieces at the summit of the market, without ceiling. Connected instruments in bejeweled casework, finished by hand and numbered, each recorded from the first moment of its making.</p>
         <p class="p-foot" id="plate-foot">A form study, shown as a shadow on purpose: no finished watch exists yet, and nothing on this stage is for sale.</p>
       </div>
     </section>
@@ -689,11 +691,7 @@
     g.fillStyle = '#070403'; g.fillRect(0,0,512,512);
     g.textAlign = 'center';
     if(form === 'santos'){
-      /* faint pavé grid + Roman hints in shadow */
-      g.strokeStyle = 'rgba(192,160,98,0.10)'; g.lineWidth = 1;
-      for(var gx=64; gx<512; gx+=64){ g.beginPath(); g.moveTo(gx,0); g.lineTo(gx,512); g.stroke(); g.beginPath(); g.moveTo(0,gx); g.lineTo(512,gx); g.stroke(); }
-      g.fillStyle = 'rgba(192,160,98,0.30)'; g.font = '28px Georgia, serif';
-      g.fillText('XII',256,42); g.fillText('VI',256,492); g.fillText('IX',30,264); g.fillText('III',482,264);
+      /* plain face: no pavé grid, no Roman numerals — the display lives under the face */
       if(glow > 0.01){
         g.save(); g.globalAlpha = glow; dialGlowBg(g, glow);
         g.fillStyle = '#c8a76a'; g.font = '28px Georgia, serif'; g.shadowColor='rgba(255,180,90,0.7)'; g.shadowBlur=10*glow;
@@ -713,13 +711,7 @@
         g.restore();
       }
     } else if(form === 'crash'){
-      /* warped chapter marks + gear silhouettes in shadow */
-      g.strokeStyle='rgba(192,160,98,0.20)'; g.lineWidth=3;
-      for(var ci=0; ci<12; ci++){ var ca=ci*Math.PI/6; var wx2=0.10*Math.sin(2*ca+0.6), wy2=0.07*Math.cos(3*ca);
-        g.beginPath(); g.moveTo(256+(Math.cos(ca)*200)+wx2*60,256+(Math.sin(ca)*200)+wy2*60); g.lineTo(256+(Math.cos(ca)*222)+wx2*60,256+(Math.sin(ca)*222)+wy2*60); g.stroke(); }
-      function gearOutline(cx,cy,r){ g.save(); g.translate(cx,cy); g.strokeStyle='rgba(192,160,98,0.22)'; g.lineWidth=2; g.beginPath(); g.arc(0,0,r,0,Math.PI*2); g.stroke(); g.beginPath(); g.arc(0,0,r*0.55,0,Math.PI*2); g.stroke();
-        for(var gt=0; gt<8; gt++){ g.rotate(Math.PI/4); g.strokeRect(r-4,-5,10,10); } g.restore(); }
-      gearOutline(128,132,52); gearOutline(386,206,64); gearOutline(176,392,58);
+      /* plain face: no chapter marks, no gear silhouettes — the display lives under the face */
       if(glow > 0.01){
         g.save(); g.globalAlpha=glow; dialGlowBg(g, glow);
         g.shadowColor='rgba(255,180,90,0.7)';
@@ -740,12 +732,7 @@
         g.restore();
       }
     } else {
-      /* offshore: 8 fixed app positions on the bezel ring */
-      for(var oi=0; oi<8; oi++){ var oa=oi*Math.PI/4 - Math.PI/2; g.beginPath(); g.arc(256+Math.cos(oa)*222,256+Math.sin(oa)*222,9,0,Math.PI*2); g.fillStyle = glow>0.05 ? 'rgba(255,207,138,0.9)' : 'rgba(192,160,98,0.25)'; g.fill(); }
-      function subdial(cx,cy,r,label){ g.beginPath(); g.arc(cx,cy,r,0,Math.PI*2); g.strokeStyle='rgba(192,160,98,0.38)'; g.lineWidth=2; g.stroke(); g.fillStyle='rgba(154,124,76,0.9)'; g.font='14px Georgia, serif'; g.fillText(label,cx,cy+r+20); }
-      subdial(138,286,62,'HEALTH'); subdial(374,286,62,'ACTIVITY'); subdial(256,398,50,'RESERVE');
-      g.strokeStyle='rgba(192,160,98,0.20)'; g.lineWidth=3;
-      for(var mi2=0; mi2<12; mi2++){ var ma=mi2*Math.PI/6; g.beginPath(); g.moveTo(256+Math.cos(ma)*186,256+Math.sin(ma)*186); g.lineTo(256+Math.cos(ma)*202,256+Math.sin(ma)*202); g.stroke(); }
+      /* plain face: no app dots, no subdial rings, no chapter marks — the display lives under the face */
       if(glow > 0.01){
         g.save(); g.globalAlpha=glow; dialGlowBg(g, glow);
         g.fillStyle='#c8a76a'; g.font='26px Georgia, serif'; g.shadowColor='rgba(255,180,90,0.7)'; g.shadowBlur=10*glow; g.fillText('R A T N Ā',256,92);
@@ -827,10 +814,7 @@
     [[-0.94,-0.94],[0.94,-0.94],[-0.94,0.94],[0.94,0.94],[0,-0.99],[0,0.99],[-0.99,0],[0.99,0]].forEach(function(p){ grp.add(screw(p[0],p[1],0.20,0.06)); });
     /* crown */
     var cr = new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,0.15,20), matGoldDark); cr.geometry.rotateZ(Math.PI/2); cr.position.set(1.2,0,0); grp.add(cr);
-    /* pavé grid: 24 points, 4 cols x 6 rows, ordered row by row (top first) */
-    var rows=[0.78,0.47,0.16,-0.16,-0.47,-0.78], cols=[-0.68,-0.23,0.23,0.68];
-    rows.forEach(function(yy){ cols.forEach(function(xx){ var gm=makeGem(xx,yy,0.27,0.82); grp.add(gm); gems.push(gm);
-      var pr=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.03,0.05), matGoldDark); pr.position.set(xx,yy,0.22); grp.add(pr); }); });
+    /* plain face: no interior diamond-stud grid — the bezel studs carry the case */
     return grp;
   }
 
@@ -844,30 +828,8 @@
     var dialShape = new THREE.Shape(crashPoints(0.84));
     var dial = makeDialMesh(new THREE.ShapeGeometry(dialShape), 0.165); dial.geometry = fixUVs(dial.geometry, 2.1, 2.6); grp.add(dial);
     currentGlass = makeGlass(new THREE.ShapeGeometry(new THREE.Shape(crashPoints(0.87))), 0.20); currentGlass.geometry = fixUVs(currentGlass.geometry,2.1,2.6); grp.add(currentGlass);
-    /* skeleton bridges */
-    function bridge(pts2, r){
-      var v = pts2.map(function(p){ return new THREE.Vector3(p[0],p[1],0.20); });
-      var tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(v), 32, r||0.085, 8, false), matBezel);
-      return {mesh:tube, curve:new THREE.CatmullRomCurve3(v)};
-    }
-    var b1 = bridge([[-0.68,0.82],[-0.2,0.3],[0.18,-0.22],[0.62,-0.88]], 0.095); /* longest bridge */
-    var b2 = bridge([[-0.78,-0.1],[-0.25,0.08],[0.35,0.02],[0.82,0.28]], 0.07);
-    var b3 = bridge([[-0.1,0.95],[0.08,0.4],[-0.02,-0.3],[0.12,-0.95]], 0.07);
-    grp.add(b1.mesh); grp.add(b2.mesh); grp.add(b3.mesh);
-    /* three gear silhouettes */
-    [[-0.5,0.55,0.27],[0.52,0.18,0.32],[-0.22,-0.68,0.25]].forEach(function(ge){
-      var gear = new THREE.Group();
-      var disc = new THREE.Mesh(new THREE.CylinderGeometry(ge[2],ge[2],0.05,24), matShadowMetal); disc.geometry.rotateX(Math.PI/2); gear.add(disc);
-      var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.08,12), matGoldDark); hub.geometry.rotateX(Math.PI/2); gear.add(hub);
-      for(var ti=0; ti<10; ti++){ var ta=ti/10*Math.PI*2; var tooth=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.07,0.05), matBezel); tooth.position.set(Math.cos(ta)*(ge[2]+0.02), Math.sin(ta)*(ge[2]+0.02), 0); gear.add(tooth); }
-      gear.position.set(ge[0],ge[1],0.21); grp.add(gear);
-    });
+    /* plain face: no skeleton bridges, no gear silhouettes — the softened melt case carries the form */
     var cr = new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,0.14,20), matGoldDark); cr.geometry.rotateZ(Math.PI/2); cr.position.set(1.14,0.34,0); grp.add(cr);
-    /* gems along the bridges: longest first (12), then the other two (6 + 6) */
-    [b1,b2,b3].forEach(function(b, bi){
-      var n = bi===0 ? 12 : 6;
-      for(var i=0;i<n;i++){ var pt = b.curve.getPoint((i+0.5)/n); var gm = makeGem(pt.x, pt.y, 0.30, 0.9); grp.add(gm); gems.push(gm); }
-    });
     return grp;
   }
 
@@ -881,8 +843,7 @@
     oct.geometry.rotateX(Math.PI/2); oct.geometry.rotateZ(Math.PI/8); oct.position.z=0.14; oct.castShadow=true; grp.add(oct);
     var dial = new THREE.Mesh(new THREE.CircleGeometry(0.96,48), new THREE.MeshBasicMaterial({map:dialTex, transparent:true})); dial.position.z=0.245; grp.add(dial);
     currentGlass = new THREE.Mesh(new THREE.CircleGeometry(0.99,48), new THREE.MeshPhysicalMaterial({color:0x1a120c, roughness:0.08, metalness:0, transparent:true, opacity:0.22})); currentGlass.position.z=0.27; grp.add(currentGlass);
-    /* three subdial rings in 3D, matching the dial layout */
-    [[-0.46,0.06],[0.46,0.06],[0,-0.55]].forEach(function(p, idx){ var ring=new THREE.Mesh(new THREE.TorusGeometry(idx===2?0.19:0.24,0.018,8,40), matGoldDark); ring.position.set(p[0],p[1],0.26); grp.add(ring); });
+    /* plain face: no subdial rings on the dial — the eight bezel points carry the case */
     /* chunky crown + two pushers */
     var cr = new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.16,0.20,20), matGoldDark); cr.geometry.rotateZ(Math.PI/2); cr.position.set(1.32,0,0); cr.castShadow=true; grp.add(cr);
     [[0.62],[-0.58]].forEach(function(py){ var pu=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.20,0.18), matShadowMetal); pu.position.set(1.22,py[0],0); grp.add(pu); });
