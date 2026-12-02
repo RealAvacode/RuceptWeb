@@ -266,7 +266,7 @@
       <div class="form-tabs-wrap">
         <div class="form-tabs" role="tablist" aria-label="Ratnā launch line — choose a watch form">
           <button type="button" class="form-tab active" role="tab" aria-selected="true" data-form="santos">Suma<small>Square · The pavé in bloom</small></button>
-          <button type="button" class="form-tab" role="tab" aria-selected="false" data-form="crash">Drava<small>Asymmetric · The molten skeleton</small></button>
+          <button type="button" class="form-tab" role="tab" aria-selected="false" data-form="crash">Drava<small>Soft melt · The softened skeleton</small></button>
           <button type="button" class="form-tab" role="tab" aria-selected="false" data-form="offshore">Ashta<small>Octagon · The eight-point skeleton</small></button>
         </div>
         <p class="form-line">One system. <em>Three forms.</em></p>
@@ -468,8 +468,8 @@
       name: 'Drava', short: 'DRAVA',
       lpTitle: 'Ratnā Nº 1 — Drava',
       plateTitle: 'Ratnā Nº 1 — Drava',
-      piece: 'Ratnā Nº 1 Drava — the molten skeleton; Drava is Sanskrit for molten',
-      form: 'Asymmetric melting case contour; openworked skeleton bridges and three gear silhouettes; the layout warps with the case, the time sits on a calm centre plate.',
+      piece: 'Ratnā Nº 1 Drava — the soft melt skeleton; Drava is Sanskrit for molten, here drawn soft',
+      form: 'Soft-melt case contour, gentler and more buildable, its waist kept wide at about 68% of its width so the curve still reads as molten; openworked skeleton bridges and three gear silhouettes; the layout follows the case, the time sits on a calm centre plate.',
       stones: 'Sourced in India (Jaipur) — 24 points set along the skeleton bridges',
       setting: 'Bridge setting by Indian craftsmanship, Swiss engineering partnership',
       system: 'Ratnā OS, proprietary — same core data, carried on the gears; power as a mainspring barrel',
@@ -715,7 +715,7 @@
     } else if(form === 'crash'){
       /* warped chapter marks + gear silhouettes in shadow */
       g.strokeStyle='rgba(192,160,98,0.20)'; g.lineWidth=3;
-      for(var ci=0; ci<12; ci++){ var ca=ci*Math.PI/6; var wx2=0.22*Math.sin(2*ca+0.6), wy2=0.16*Math.cos(3*ca);
+      for(var ci=0; ci<12; ci++){ var ca=ci*Math.PI/6; var wx2=0.10*Math.sin(2*ca+0.6), wy2=0.07*Math.cos(3*ca);
         g.beginPath(); g.moveTo(256+(Math.cos(ca)*200)+wx2*60,256+(Math.sin(ca)*200)+wy2*60); g.lineTo(256+(Math.cos(ca)*222)+wx2*60,256+(Math.sin(ca)*222)+wy2*60); g.stroke(); }
       function gearOutline(cx,cy,r){ g.save(); g.translate(cx,cy); g.strokeStyle='rgba(192,160,98,0.22)'; g.lineWidth=2; g.beginPath(); g.arc(0,0,r,0,Math.PI*2); g.stroke(); g.beginPath(); g.arc(0,0,r*0.55,0,Math.PI*2); g.stroke();
         for(var gt=0; gt<8; gt++){ g.rotate(Math.PI/4); g.strokeRect(r-4,-5,10,10); } g.restore(); }
@@ -787,7 +787,7 @@
     return sh;
   }
   function crashPoints(scale){
-    var pts=[]; for(var i=0;i<44;i++){ var a=i/44*Math.PI*2; var px=Math.cos(a)*1.02 + 0.22*Math.sin(2*a+0.6); var py=Math.sin(a)*1.26 + 0.17*Math.cos(3*a); pts.push(new THREE.Vector2(px*scale, py*scale)); } return pts;
+    var pts=[]; for(var i=0;i<44;i++){ var a=i/44*Math.PI*2; var px=Math.cos(a)*1.02 + 0.10*Math.sin(2*a+0.6); var py=Math.sin(a)*1.26 + 0.07*Math.cos(3*a); pts.push(new THREE.Vector2(px*scale, py*scale)); } return pts;
   }
   function strapMesh(sign, widthScale){
     var pts=[], steps=24;
