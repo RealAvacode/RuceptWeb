@@ -33,32 +33,32 @@
         --plate: rgba(22, 9, 18, 0.88);
         --plate-line: rgba(201, 151, 63, 0.45);
         --btn-bg: rgba(22, 9, 18, 0.92);
-        --aurora-950: #f2efe8;
-        --aurora-900: #e9e6dd;
+        --aurora-950: #f7f7f4;
+        --aurora-900: #eeeeea;
         --aurora-panel: #fdfcfa;
-        --aurora-panel-2: #f4f1ea;
+        --aurora-panel-2: #f2f2ef;
         --aurora-violet: #93a7bd;
         --aurora-azure: #5b84a8;
         --aurora-azure-light: #9db8cc;
         --aurora-text: #26221c;
         --aurora-text-dim: #3f3a33;
-        --aurora-gold: #a87f33;
+        --aurora-gold: #9a7b1e;
         --logo: "Cormorant Garamond", Georgia, serif;
         --serif: "Cormorant Garamond", Georgia, serif;
         --sans: "Jost", "Avenir Next", "Segoe UI", sans-serif;
         color-scheme: dark;
       }
       :root[data-theme="aurora"] {
-        --plum-950: #f2efe8;
-        --plum-900: #e9e6dd;
-        --plum-800: #f4f1ea;
-        --gold: #a87f33;
-        --gold-bright: #ac8438;
-        --gold-dim: #8a6a2f;
+        --plum-950: #f7f7f4;
+        --plum-900: #eeeeea;
+        --plum-800: #f2f2ef;
+        --gold: #9a7b1e;
+        --gold-bright: #ad8a26;
+        --gold-dim: #7d6119;
         --paper: #26221c;
         --paper-dim: #3f3a33;
         --plate: rgba(253, 252, 250, 0.9);
-        --plate-line: rgba(168, 127, 51, 0.45);
+        --plate-line: rgba(154, 123, 30, 0.5);
         --btn-bg: rgba(253, 252, 250, 0.95);
       }
       /* MAFIA Oxblood: warm brown ground, oxblood panels, antique Arabian
@@ -110,8 +110,8 @@
       :root[data-theme="aurora"] .hero-copy::before { background: radial-gradient(ellipse 92% 82% at 42% 50%, rgba(250, 248, 242, 0.88), rgba(250, 248, 242, 0.55) 55%, rgba(250, 248, 242, 0) 78%); }
       :root[data-theme="aurora"] .wordmark, :root[data-theme="aurora"] h1 { text-shadow: none; }
       :root[data-theme="aurora"] .cover-line { text-shadow: 0 0 16px rgba(250, 248, 242, 0.95), 0 1px 10px rgba(250, 248, 242, 0.9); }
-      :root[data-theme="aurora"] .btn-ghost { background: rgba(253, 252, 250, 0.85); color: #26221c; border-color: rgba(168, 127, 51, 0.6); }
-      :root[data-theme="aurora"] .btn-ghost:hover { color: #8a6a2f; border-color: #a87f33; }
+      :root[data-theme="aurora"] .btn-ghost { background: rgba(253, 252, 250, 0.85); color: #26221c; border-color: rgba(154, 123, 30, 0.6); }
+      :root[data-theme="aurora"] .btn-ghost:hover { color: #7d6119; border-color: #9a7b1e; }
       :root[data-theme="aurora"] .hero .acts-line, :root[data-theme="aurora"] .hero-stage-note, :root[data-theme="aurora"] .scroll-cue { text-shadow: 0 0 14px rgba(250, 248, 242, 0.95), 0 0 4px rgba(250, 248, 242, 0.9); }
       ::selection { background: var(--gold); color: var(--plum-950); }
 
@@ -754,7 +754,7 @@
         stageEl.appendChild(renderer.domElement);
 
         var scene = new THREE.Scene();
-        scene.background = new THREE.Color(0xf2efe8);
+        scene.background = new THREE.Color(0xf7f7f4);
         /* Seamless studio sweep: fog colour is copied from scene.background
            every frame (see loop), so it always matches the active ground;
            distances are tuned so the floor is fully dissolved into that
@@ -783,8 +783,8 @@
         /* Aurora env: midnight base, violet left, azure right, gold kept centre —
            this is what the polished steel reflects in Aurora mode. */
         var envAurora = makeEnvTexture(
-          [[0, "#fdfcf9"], [0.42, "#f0ede4"], [0.52, "#c9a24b"], [0.58, "#e6e1d4"], [1, "#f7f4ec"]],
-          [["rgba(177,140,255,0.95)", 60, 200, 170, 70], ["rgba(225,188,101,0.9)", 470, 205, 130, 60], ["rgba(56,189,248,0.95)", 790, 200, 170, 70], ["rgba(125,211,252,0.8)", 850, 150, 90, 40]]
+          [[0, "#ffffff"], [0.42, "#f3f3f0"], [0.52, "#cfa14a"], [0.58, "#d8d9d2"], [1, "#f8f8f5"]],
+          [["rgba(35,40,52,0.92)", 60, 200, 170, 70], ["rgba(220,184,100,0.95)", 470, 205, 130, 60], ["rgba(35,40,52,0.85)", 790, 200, 170, 70], ["rgba(255,255,255,0.9)", 850, 150, 90, 40]]
         );
         /* Oxblood env: warm near-black brown, bronze centre, ember red at one
            edge — the polished steel reads warm bronze and ember, not bright gold. */
@@ -1152,11 +1152,11 @@
         auroraAzure.position.set(5.5, 3.2, 2.5);
         scene.add(auroraAzure);
         var THEME_COLS = {
-          bgM: new THREE.Color(0x12060e), bgO: new THREE.Color(0x181010), bgA: new THREE.Color(0xf2efe8),
-          floorM: new THREE.Color(0x1a0d16), floorO: new THREE.Color(0x1f110c), floorA: new THREE.Color(0xe2ddd0),
-          panelM: new THREE.Color(0x26101f), panelO: new THREE.Color(0x2a1512), panelA: new THREE.Color(0xfbf9f4),
-          hemiSkyM: new THREE.Color(0x8a6a8f), hemiSkyO: new THREE.Color(0x9a6a4e), hemiSkyA: new THREE.Color(0xe6edf2),
-          hemiGndM: new THREE.Color(0x1a0a12), hemiGndO: new THREE.Color(0x140806), hemiGndA: new THREE.Color(0xcfc8ba),
+          bgM: new THREE.Color(0x12060e), bgO: new THREE.Color(0x181010), bgA: new THREE.Color(0xf7f7f4),
+          floorM: new THREE.Color(0x1a0d16), floorO: new THREE.Color(0x1f110c), floorA: new THREE.Color(0xdbdcd6),
+          panelM: new THREE.Color(0x26101f), panelO: new THREE.Color(0x2a1512), panelA: new THREE.Color(0xfcfcfa),
+          hemiSkyM: new THREE.Color(0x8a6a8f), hemiSkyO: new THREE.Color(0x9a6a4e), hemiSkyA: new THREE.Color(0xeef1f2),
+          hemiGndM: new THREE.Color(0x1a0a12), hemiGndO: new THREE.Color(0x140806), hemiGndA: new THREE.Color(0xc8cac2),
           dustM: new THREE.Color(0xe8bc63), dustO: new THREE.Color(0xd9985a), dustA: new THREE.Color(0xd8b878),
           fillM: new THREE.Color(0x9fb4ff), fillO: new THREE.Color(0xd97b4a), fillA: new THREE.Color(0x9db8cc),
           keyM: new THREE.Color(0xffd9a0), keyO: new THREE.Color(0xff9440), keyA: new THREE.Color(0xffd9a0),
