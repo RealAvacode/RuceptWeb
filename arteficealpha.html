@@ -420,7 +420,46 @@
         .plate { max-width: 100%; }
         #controls button { padding: 0.5rem 0.55rem; font-size: 0.66rem; }
       }
-    </style>
+    
+      /* ---- Glow pass v5: sampled gold + lit-metal buttons (preview) ---- */
+      :root[data-theme="aurora"] {
+        --gold: #c69938; --gold-bright: #e0b44f; --gold-dim: #a87f2e;
+        --aurora-gold: #c69938;
+        --plate-line: rgba(198, 153, 56, 0.55);
+      }
+      :root[data-theme="aurora"] .hero h1 em,
+      :root[data-theme="aurora"] .invite-card h2,
+      :root[data-theme="aurora"] .act-no {
+        background: linear-gradient(168deg, #f6cb63 0%, #f2c65d 30%, #e0b44f 58%, #c69938 100%);
+        -webkit-background-clip: text; background-clip: text;
+        -webkit-text-fill-color: transparent; color: transparent;
+      }
+      :root[data-theme="aurora"] .invite-card h2 {
+        line-height: 1.12; padding-bottom: 0.16em; margin-bottom: -0.16em;
+      }
+      :root[data-theme="aurora"] .btn-solid,
+      :root[data-theme="aurora"] #invite .btn-solid,
+      :root[data-theme="aurora"] #controls button[aria-pressed="true"] {
+        background: linear-gradient(172deg, #f6cb63 0%, #f2c65d 34%, #e0b44f 58%, #d9ae4e 78%, #c69938 100%);
+        color: #2a1a04; border-color: #cfa64a;
+        box-shadow: 0 2px 14px rgba(224, 180, 79, 0.45), inset 0 1px 0 rgba(255, 240, 190, 0.85), inset 0 -1px 0 rgba(140, 100, 20, 0.45);
+      }
+      :root[data-theme="aurora"] .btn-solid:hover,
+      :root[data-theme="aurora"] #invite .btn-solid:hover {
+        background: linear-gradient(172deg, #f6cb63 0%, #f2c65d 34%, #e0b44f 58%, #d9ae4e 78%, #c69938 100%);
+        filter: brightness(1.07);
+        box-shadow: 0 2px 18px rgba(224, 180, 79, 0.6), inset 0 1px 0 rgba(255, 240, 190, 0.9), inset 0 -1px 0 rgba(140, 100, 20, 0.45);
+      }
+      :root[data-theme="aurora"] .rule {
+        background: linear-gradient(90deg, rgba(198,153,56,0), #d0a749, rgba(198,153,56,0));
+      }
+      :root[data-theme="aurora"] .inflate-meter .m-fill {
+        background: linear-gradient(90deg, #c69938, #f2c65d);
+      }
+      :root[data-theme="aurora"] #progress {
+        background: linear-gradient(90deg, #c69938, #e0b44f, #f2c65d);
+      }
+</style>
   </head>
   <body>
     <div id="stage-poster" aria-hidden="true"></div>
